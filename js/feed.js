@@ -1,0 +1,141 @@
+import { el, icon, toast } from './dom.js';
+import { readTimeMs, pickTries } from './session.js';
+import { createVideo } from './video.js';
+
+export function openFeed({ root, set, topics, store, music, single = false, onAgain, onClose }) {
+  let active = -1, timer = null, started = 0, left = 0, held = false, closed = false;
+  let auto = store.getPref('auto', false), sound = store.getPref('music', true);
+  music.setEnabled(sound);
+
+  const has = (kind, id) => store.state()[kind].includes(id);
+  const toggle = (kind, verb, item, msg) => {
+    const btn = el('button', { class: 'act', 'aria-label': verb, 'aria-pressed': String(has(kind, item.id)) }, icon(verb), el('span', {}, verb[0].toUpperCase() + verb.slice(1)));
+    btn.addEventListener('click', () => {
+      const on = !has(kind, item.id);
+      store.record(on ? verb : `un${verb}`, item.id);
+      btn.setAttribute('aria-pressed', String(on));
+      if (on) toast(msg);
+    });
+    return btn;
+  };
+  const actions = (item) => {
+    const like = toggle('liked', 'like', item, 'More like this');
+    const flag = el('button', { class: 'act', 'aria-label': "Something's wrong with this" }, icon('flag'), el('span', {}, 'Wrong?'));
+    flag.addEventListener('click', () => { store.record('flag', item.id); toast("Hidden. It won't show again."); flag.disabled = true; next(); });
+    const row = el('div', { class: 'acts' }, like, toggle('saved', 'save', item, 'Saved'), toggle('less', 'less', item, 'Less of this topic'), flag);
+    row.like = like; return row;
+  };
+  const link = (s) => el('a', { class: 'source', href: s.url, target: '_blank', rel: 'noopener' }, `Source: ${s.name}`);
+
+  function cardSlide(item) {
+    const acts = actions(item);
+    const bars = item.bars && el('div', { class: 'bars' }, el('p', { class: 'barslabel' }, item.barsLabel || ''),
+      item.bars.map(b => el('div', { class: 'bar' }, el('span', {}, b.label), el('i', { style: `width:${b.value}%` }), el('em', {}, b.text))));
+    const s = el('section', { class: `slide card t-${item.topic}` },
+      el('div', { class: 'content' }, el('p', { class: 'topic' }, topics[item.topic]), el('h2', {}, item.title),
+        item.stat && el('p', { class: 'stat' }, item.stat, el('small', {}, item.statLabel)), bars,
+        el('p', { class: 'body' }, item.body), link(item.source)),
+      acts);
+    let last = 0;
+    s.querySelector('.content').addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      const now = Date.now(); if (now - last < 350 && !has('liked', item.id)) acts.like.click(); last = now;
+    });
+    return s;
+  }
+  function videoSlide(item) {
+    return el('section', { class: 'slide video' },
+      el('div', { class: 'slot', style: `background-image:url(https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg)` }),
+      el('div', { class: 'under' }, el('h2', {}, item.videoTitle || item.title),
+        el('p', { class: 'by' }, item.source.name, ' · ', topics[item.topic]), el('p', { class: 'hint', hidden: true }), actions(item)));
+  }
+  function storyPages(item) {
+    const first = item.pages.map((text, i) => {
+      const lastPage = i === item.pages.length - 1;
+      return el('section', { class: `slide card story p${i % 4}` },
+        el('div', { class: 'content' }, el('p', { class: 'topic' }, `True story · ${i + 1} of ${item.pages.length}`), i === 0 && el('h2', {}, item.title), el('p', { class: 'big' }, text),
+          lastPage && [link(item.source), item.source2 && link(item.source2)]),
+        lastPage ? actions(item) : null);
+    });
+    return item.videoId ? [...first, videoSlide({ ...item, source: { name: 'IRONMAN Triathlon', url: item.source.url } })] : first;
+  }
+  function endSlide() {
+    const tries = pickTries(set);
+    return el('section', { class: 'slide card end' }, el('div', { class: 'content' },
+      el('p', { class: 'topic' }, single ? 'The end' : 'Set done'), el('h2', {}, single ? 'Carry that into today.' : "That's your set."),
+      tries.length > 0 && el('h3', {}, 'Try one of these'),
+      tries.map(t => el('div', { class: 'try' }, el('p', {}, t.tryIt), el('small', {}, t.stopIf))),
+      el('button', { class: 'primary', on: { click: () => close(onClose) } }, 'Done for now'),
+      !single && el('button', { class: 'ghost', on: { click: () => close(onAgain) } }, 'Start another set')));
+  }
+
+  // Each step is one screen: what it is, and how long auto scroll waits on it.
+  const steps = [];
+  for (const item of set) {
+    if (item.type === 'video') steps.push({ item, kind: 'video', node: videoSlide(item) });
+    else if (item.type === 'story') storyPages(item).forEach((node, i) => steps.push(node.classList.contains('video')
+      ? { item, kind: 'video', node } : { item, kind: 'story', node, ms: readTimeMs({ body: item.pages[i] }), repeat: i > 0 }));
+    else steps.push({ item, kind: 'card', node: cardSlide(item), ms: readTimeMs(item) });
+  }
+  steps.push({ kind: 'end', node: endSlide() });
+
+  const autoBtn = el('button', { class: 'pill', 'aria-pressed': String(auto) }, icon('auto'), 'Auto');
+  const musicBtn = el('button', { class: 'pill', 'aria-pressed': String(sound) }, icon('music'), 'Music');
+  const bar = el('i'); const count = el('span', { class: 'count' });
+  const top = el('header', { class: 'feedtop' }, el('button', { class: 'pill', 'aria-label': 'Close', on: { click: () => close(onClose) } }, icon('close')), count, musicBtn, autoBtn, el('div', { class: 'progress' }, bar));
+  const scroller = el('div', { class: 'scroller' }, steps.map(s => s.node));
+  root.replaceChildren(top, scroller);
+
+  const video = createVideo(scroller, {
+    onEnded: () => { if (auto) next(); },
+    onPlaying: () => hint(''),
+    onBlocked: () => hint('Tap the video to play it with sound.'),
+    onError: () => { hint("This video can't play right now. Swipe on."); if (auto) setTimeout(next, 2500); },
+  });
+  function hint(msg) { const h = steps[active]?.node.querySelector('.hint'); if (h) { h.textContent = msg; h.hidden = !msg; } }
+  function go(i) { const s = steps[i]; if (s) scroller.scrollTo({ top: s.node.offsetTop, behavior: 'smooth' }); }
+  function next() { if (!closed && active < steps.length - 1) go(active + 1); }
+
+  function stopTimer() { clearTimeout(timer); timer = null; bar.style.transition = 'none'; }
+  function runTimer(ms) {
+    stopTimer(); left = ms; started = Date.now();
+    const total = steps[active].ms;
+    bar.style.width = `${100 * (1 - ms / total)}%`; void bar.offsetWidth;
+    bar.style.transition = `width ${ms}ms linear`; bar.style.width = '100%';
+    timer = setTimeout(next, ms);
+  }
+  function hold() { if (!timer) return; held = true; left -= Date.now() - started; const w = getComputedStyle(bar).width; stopTimer(); bar.style.width = w; }
+  function release() { if (!held) return; held = false; if (auto && steps[active]?.ms) runTimer(Math.max(600, left)); }
+
+  function activate(i) {
+    if (i === active || closed) return;
+    active = i; held = false; const s = steps[i];
+    stopTimer(); bar.style.width = '0';
+    count.textContent = s.kind === 'end' ? '' : `${i + 1} / ${steps.length - 1}`;
+    if (s.item && !s.repeat) store.record('seen', s.item.id);
+    if (s.kind === 'end' && !single) store.record('set-done');
+    if (s.kind === 'video') { music.pause(); hint(''); video.show(s.item.videoId, s.node.querySelector('.slot')); }
+    else { video.stop(); music.play(s.kind === 'card' ? 'card' : 'story'); if (auto && s.ms) runTimer(s.ms); }
+  }
+
+  const nearest = () => { const h = scroller.clientHeight; if (h) activate(Math.max(0, Math.min(steps.length - 1, Math.round(scroller.scrollTop / h)))); };
+  let settle;
+  scroller.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(nearest, 90); }, { passive: true });
+  scroller.addEventListener('pointerdown', hold); for (const e of ['pointerup', 'pointercancel']) scroller.addEventListener(e, release);
+  autoBtn.addEventListener('click', () => {
+    auto = !auto; store.setPref('auto', auto); autoBtn.setAttribute('aria-pressed', String(auto)); toast(auto ? 'Auto scroll on' : 'Auto scroll off');
+    if (auto && steps[active].ms) runTimer(steps[active].ms); else { stopTimer(); bar.style.width = '0'; }
+  });
+  musicBtn.addEventListener('click', () => { sound = !sound; store.setPref('music', sound); music.setEnabled(sound); musicBtn.setAttribute('aria-pressed', String(sound)); toast(sound ? `Playing ${music.title() || 'music'}` : 'Music off. Play your own.'); });
+  const onVisible = () => { if (document.hidden) { music.hold(); video.pause(); hold(); } else if (steps[active]?.kind !== 'video') { music.resume(); release(); } };
+  const onResize = () => { const s = steps[active]; if (!s) return; scroller.scrollTop = s.node.offsetTop; if (s.kind === 'video') video.place(s.node.querySelector('.slot')); };
+  const onKey = (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); next(); } if (e.key === 'ArrowUp') { e.preventDefault(); go(active - 1); } if (e.key === 'Escape') close(onClose); };
+  document.addEventListener('visibilitychange', onVisible); addEventListener('resize', onResize); addEventListener('keydown', onKey);
+
+  function close(then) {
+    if (closed) return; closed = true; stopTimer(); clearTimeout(settle); music.pause(); video.destroy();
+    document.removeEventListener('visibilitychange', onVisible); removeEventListener('resize', onResize); removeEventListener('keydown', onKey);
+    then();
+  }
+  activate(0);
+}
