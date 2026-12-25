@@ -4,11 +4,14 @@
   "running": "Running",
   "swimming": "Swimming",
   "cycling": "Cycling",
+  "body": "How your body works",
+  "racing": "Racing",
   "strength": "Strength",
   "injury": "Injury prevention",
   "nutrition": "Nutrition",
   "mindset": "Mindset",
   "recovery": "Recovery",
+  "creator": "Creator",
   "books": "Books",
   "stories": "Stories"
  },
@@ -460,7 +463,8 @@
    "source": {
     "name": "Effortless Swimming",
     "url": "https://www.youtube.com/shorts/0oIyqiLhbDw"
-   }
+   },
+   "transcriptChecked": "2026-12-25"
   },
   {
    "id": "video-spinning",
@@ -472,7 +476,8 @@
    "source": {
     "name": "Effortless Swimming",
     "url": "https://www.youtube.com/shorts/27_LzmsYM7A"
-   }
+   },
+   "transcriptChecked": "2026-12-25"
   },
   {
    "id": "video-rotation",
@@ -484,19 +489,8 @@
    "source": {
     "name": "Global Triathlon Network",
     "url": "https://www.youtube.com/shorts/NmIskJRkyGA"
-   }
-  },
-  {
-   "id": "video-warm-up",
-   "type": "video",
-   "topic": "running",
-   "checked": "2026-12-25",
-   "videoId": "bYUGSYhQZKw",
-   "title": "Warming up for an easy run is simpler than you think",
-   "source": {
-    "name": "The Running Channel",
-    "url": "https://www.youtube.com/shorts/bYUGSYhQZKw"
-   }
+   },
+   "transcriptChecked": "2026-12-25"
   },
   {
    "id": "video-economy",
@@ -508,7 +502,8 @@
    "source": {
     "name": "The Running Channel",
     "url": "https://www.youtube.com/shorts/F8CsgDqiVIE"
-   }
+   },
+   "transcriptChecked": "2026-12-25"
   },
   {
    "id": "video-threshold",
@@ -520,43 +515,8 @@
    "source": {
     "name": "The Running Channel",
     "url": "https://www.youtube.com/shorts/dLSj0dbSDg0"
-   }
-  },
-  {
-   "id": "video-bike-run",
-   "type": "video",
-   "topic": "cycling",
-   "checked": "2026-12-25",
-   "videoId": "7YI1ffp-jik",
-   "title": "Could cycling make you a better runner?",
-   "source": {
-    "name": "Global Triathlon Network",
-    "url": "https://www.youtube.com/shorts/7YI1ffp-jik"
-   }
-  },
-  {
-   "id": "video-plyometrics",
-   "type": "video",
-   "topic": "strength",
-   "checked": "2026-12-25",
-   "videoId": "momS2eqwQD8",
-   "title": "Become a better runner with plyometrics",
-   "source": {
-    "name": "Global Triathlon Network",
-    "url": "https://www.youtube.com/shorts/momS2eqwQD8"
-   }
-  },
-  {
-   "id": "video-calves",
-   "type": "video",
-   "topic": "strength",
-   "checked": "2026-12-25",
-   "videoId": "WnQK2bsu4hg",
-   "title": "How to get bigger, stronger calves",
-   "source": {
-    "name": "E3 Rehab",
-    "url": "https://www.youtube.com/shorts/WnQK2bsu4hg"
-   }
+   },
+   "transcriptChecked": "2026-12-25"
   },
   {
    "id": "video-hinge",
@@ -568,19 +528,8 @@
    "source": {
     "name": "E3 Rehab",
     "url": "https://www.youtube.com/shorts/SeHmHzj9KuQ"
-   }
-  },
-  {
-   "id": "video-squat",
-   "type": "video",
-   "topic": "strength",
-   "checked": "2026-12-25",
-   "videoId": "i5gRkO45iN0",
-   "title": "How to master squat technique",
-   "source": {
-    "name": "Squat University",
-    "url": "https://www.youtube.com/shorts/i5gRkO45iN0"
-   }
+   },
+   "transcriptChecked": "2026-12-25"
   },
   {
    "id": "story-agar",
@@ -617,6 +566,1229 @@
     "finish",
     "finish"
    ]
+  },
+  {
+   "id": "card-warm-up",
+   "type": "card",
+   "topic": "running",
+   "checked": "2026-12-25",
+   "title": "Warming up helps far more often than not",
+   "body": "A review of 32 good-quality studies found that a proper warm-up improved 79% of the performance measures tested. There was little sign that it does any harm. These warm-ups were active, not just stretching.",
+   "art": "warm",
+   "source": {
+    "name": "Fradkin et al., J. Strength and Conditioning Research, 2010",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19996770/"
+   },
+   "quiz": {
+    "q": "How many performance measures improved after a warm-up?",
+    "options": [
+     "About 1 in 5",
+     "About half",
+     "About 8 in 10"
+    ],
+    "answer": 2,
+    "why": "79% of the measures improved."
+   },
+   "stat": "79%",
+   "statLabel": "of performance measures got better",
+   "tryIt": "Start your next run with ten very easy minutes before any faster work.",
+   "stopIf": "Ease off if anything feels sharp rather than stiff."
+  },
+  {
+   "id": "card-nordic",
+   "type": "card",
+   "topic": "injury",
+   "checked": "2026-12-25",
+   "title": "One exercise can halve hamstring injuries",
+   "body": "Pooling 15 studies with 8,459 athletes, programmes that included the Nordic hamstring exercise had about half the hamstring injuries. You kneel, someone holds your ankles, and you lower yourself forward as slowly as you can. It is tough, so start with very few.",
+   "art": "nordic",
+   "source": {
+    "name": "van Dyk et al., British Journal of Sports Medicine, 2019",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30808663/"
+   },
+   "quiz": {
+    "q": "What did the Nordic exercise do to hamstring injuries?",
+    "options": [
+     "Cut them by about half",
+     "No change",
+     "Raised them slightly"
+    ],
+    "answer": 0,
+    "why": "Programmes with it had up to 51% fewer."
+   },
+   "bars": [
+    {
+     "label": "Without it",
+     "value": 100,
+     "text": "usual programme"
+    },
+    {
+     "label": "With Nordics",
+     "value": 49,
+     "text": "about half the injuries"
+    }
+   ],
+   "barsLabel": "Hamstring injury risk",
+   "tryIt": "Try 2 sets of 3 slow Nordic lowers, with your ankles held firmly and hands ready to catch you.",
+   "stopIf": "Stop at any sharp pain in the back of the thigh."
+  },
+  {
+   "id": "card-foot-core",
+   "type": "card",
+   "topic": "injury",
+   "checked": "2026-12-25",
+   "title": "Small foot muscles, fewer running injuries",
+   "body": "In a one-year trial of recreational runners, those who skipped foot and ankle strengthening were 2.42 times as likely to get a running injury as those who did it. The benefit showed after 4 to 8 months, so patience matters.",
+   "art": "foot",
+   "source": {
+    "name": "Taddei et al., American J. of Sports Medicine, 2020",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33156692/"
+   },
+   "quiz": {
+    "q": "When did foot training start to show a benefit?",
+    "options": [
+     "After one week",
+     "After 4 to 8 months",
+     "Only after two years"
+    ],
+    "answer": 1,
+    "why": "It took 4 to 8 months of training to show."
+   },
+   "stat": "2.4x",
+   "statLabel": "the injury risk without foot training",
+   "tryIt": "Barefoot, pull the ball of your foot towards your heel without curling your toes. Hold 5 seconds, 10 times each side.",
+   "stopIf": "Stop if your foot cramps hard or hurts."
+  },
+  {
+   "id": "card-soft-shoes",
+   "type": "card",
+   "topic": "running",
+   "checked": "2026-12-25",
+   "title": "Softer shoes helped lighter runners most",
+   "body": "A trial gave 848 runners either hard or soft shoes. Hard shoes meant more injuries over six months. When split by weight, only lighter runners gained clear protection from the softer pair.",
+   "art": "shoe",
+   "source": {
+    "name": "Malisoux et al., American J. of Sports Medicine, 2020",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31877062/"
+   },
+   "quiz": {
+    "q": "Who clearly benefited from softer shoes?",
+    "options": [
+     "Heavier runners",
+     "Lighter runners",
+     "Nobody"
+    ],
+    "answer": 1,
+    "why": "The protection was clear only in lighter runners."
+   },
+   "stat": "1.5x",
+   "statLabel": "the injury risk in the harder shoes"
+  },
+  {
+   "id": "card-bike-strength",
+   "type": "card",
+   "topic": "cycling",
+   "checked": "2026-12-25",
+   "title": "Heavy weights make better cyclists too",
+   "body": "A review found that adding heavy strength work to endurance training has its most convincing benefit in cycling. Heavy lifting was the recommended type for riders, while runners also gained from explosive work such as jumps.",
+   "art": "crank",
+   "source": {
+    "name": "Rønnestad and Mujika, Scand. J. Medicine and Science in Sports, 2014",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23914932/"
+   },
+   "quiz": {
+    "q": "Which strength work is recommended for cycling economy?",
+    "options": [
+     "Heavy lifting",
+     "Light weights, many reps",
+     "Stretching"
+    ],
+    "answer": 0,
+    "why": "Heavy strength training was recommended for cyclists."
+   }
+  },
+  {
+   "id": "card-saddle",
+   "type": "card",
+   "topic": "cycling",
+   "checked": "2026-12-25",
+   "title": "Your saddle height is really a knee setting",
+   "body": "A 5% change in saddle height changed how the knee moved by about 35%. The review suggests setting it so your knee is bent 25 to 30 degrees at the bottom of the pedal stroke, to lower injury risk and wasted energy. The evidence is mixed, so treat it as a starting point.",
+   "art": "saddle",
+   "source": {
+    "name": "Bini et al., Sports Medicine, 2011",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21615188/"
+   },
+   "quiz": {
+    "q": "What knee bend does the review suggest at the bottom of the stroke?",
+    "options": [
+     "0 to 5 degrees",
+     "25 to 30 degrees",
+     "60 to 70 degrees"
+    ],
+    "answer": 1,
+    "why": "25 to 30 degrees is the suggested starting point."
+   },
+   "stat": "25 to 30°",
+   "statLabel": "knee bend at the bottom of the stroke",
+   "tryIt": "Film yourself pedalling from the side and check your knee at the lowest point.",
+   "stopIf": "Change the height in small steps, and go back if your knee starts to ache."
+  },
+  {
+   "id": "card-caffeine",
+   "type": "card",
+   "topic": "nutrition",
+   "checked": "2026-12-25",
+   "title": "Caffeine works, but not for everyone",
+   "body": "A sports nutrition society's review says caffeine can improve endurance, strength and sprinting in many studies, though not all. People respond differently, and it can hurt your sleep or make you anxious. If you have a heart condition or are pregnant, ask your doctor first.",
+   "art": "coffee",
+   "source": {
+    "name": "International Society of Sports Nutrition, 2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33388079/"
+   },
+   "quiz": {
+    "q": "What is a known downside of caffeine for athletes?",
+    "options": [
+     "It always slows you down",
+     "It can harm sleep and raise anxiety",
+     "It weakens bones overnight"
+    ],
+    "answer": 1,
+    "why": "It can affect sleep and anxiety, and people differ."
+   }
+  },
+  {
+   "id": "card-creatine",
+   "type": "card",
+   "topic": "nutrition",
+   "checked": "2026-12-25",
+   "title": "Creatine is one of the best studied supplements",
+   "body": "The society's review found it helps repeated hard efforts and training gains. In healthy people, studies up to five years long found it safe and well tolerated. If you have a kidney problem or take medicine, talk to your doctor before you try it.",
+   "art": "tub",
+   "source": {
+    "name": "International Society of Sports Nutrition, 2017",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28615996/"
+   },
+   "quiz": {
+    "q": "What kind of effort does creatine mainly help?",
+    "options": [
+     "Repeated high-intensity work",
+     "Falling asleep",
+     "Very easy walking"
+    ],
+    "answer": 0,
+    "why": "It supports high-intensity work and training gains."
+   }
+  },
+  {
+   "id": "card-beetroot",
+   "type": "card",
+   "topic": "nutrition",
+   "checked": "2026-12-25",
+   "title": "Beetroot juice: a small maybe",
+   "body": "Nitrate from beetroot helped people last longer in tests where they went until exhaustion. In time trials, which are closer to a real race, it made no clear difference. Don't expect magic.",
+   "art": "beet",
+   "source": {
+    "name": "McMahon et al., Sports Medicine, 2017",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27600147/"
+   },
+   "quiz": {
+    "q": "Where did nitrate make no clear difference?",
+    "options": [
+     "Tests to exhaustion",
+     "Time trials",
+     "Every test"
+    ],
+    "answer": 1,
+    "why": "Time trial performance did not clearly improve."
+   }
+  },
+  {
+   "id": "card-iron",
+   "type": "card",
+   "topic": "nutrition",
+   "checked": "2026-12-25",
+   "title": "Low iron is common in endurance athletes",
+   "body": "A review found iron deficiency in roughly 15 to 35% of female athlete groups and 5 to 11% of male groups. Iron helps carry oxygen, so running low can hold you back. Don't guess: ask a doctor for a blood test before taking iron.",
+   "art": "iron",
+   "source": {
+    "name": "Sim et al., European J. of Applied Physiology, 2019",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31055680/"
+   },
+   "quiz": {
+    "q": "What should you do before taking iron tablets?",
+    "options": [
+     "Take a double dose",
+     "Get a blood test",
+     "Stop training"
+    ],
+    "answer": 1,
+    "why": "A blood test tells you whether you need it."
+   },
+   "bars": [
+    {
+     "label": "Female athletes",
+     "value": 35,
+     "text": "15 to 35%"
+    },
+    {
+     "label": "Male athletes",
+     "value": 11,
+     "text": "5 to 11%"
+    }
+   ],
+   "barsLabel": "Share found to be low in iron"
+  },
+  {
+   "id": "card-race-fuel",
+   "type": "card",
+   "topic": "racing",
+   "checked": "2026-12-25",
+   "title": "Race day fuel starts before the race",
+   "body": "For long races, runners should eat carbohydrate-rich food in the hours and days before, so their muscles are stocked. In the longest races, experts describe 75 to 90 g of carbohydrate an hour. Practise your plan in training, because an upset stomach can end your race.",
+   "art": "pasta",
+   "source": {
+    "name": "Burke et al., Int. J. Sport Nutrition and Exercise Metabolism, 2019",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30747558/"
+   },
+   "quiz": {
+    "q": "Why practise your race nutrition in training?",
+    "options": [
+     "To avoid stomach trouble on the day",
+     "To save money",
+     "It makes no difference"
+    ],
+    "answer": 0,
+    "why": "Gut trouble is a real risk, so rehearse it."
+   },
+   "tryIt": "On your next long session, eat and drink exactly what you plan to use on race day.",
+   "stopIf": "Cut back the amount if your stomach complains."
+  },
+  {
+   "id": "card-music",
+   "type": "card",
+   "topic": "mindset",
+   "checked": "2026-12-25",
+   "title": "Your hype playlist is doing real work",
+   "body": "Across 139 studies, music made exercise feel better, lowered how hard it felt and gave a small boost to performance. Fast music worked better than slow. It didn't change heart rate.",
+   "art": "phones",
+   "source": {
+    "name": "Terry et al., Psychological Bulletin, 2020",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31804098/"
+   },
+   "quiz": {
+    "q": "Which music helped performance more?",
+    "options": [
+     "Slow",
+     "Fast",
+     "Silence"
+    ],
+    "answer": 1,
+    "why": "Faster music had the bigger effect."
+   },
+   "stat": "139",
+   "statLabel": "studies on music and exercise",
+   "tryIt": "Do one gym session with fast music and one without. Log how hard each one felt.",
+   "stopIf": "Keep one ear free when you are near traffic."
+  },
+  {
+   "id": "card-look-out",
+   "type": "card",
+   "topic": "running",
+   "checked": "2026-12-25",
+   "title": "Look around you, not at your feet",
+   "body": "Trained runners used less oxygen at the same speed when they paid attention to their surroundings than when they thought about their breathing or their movement. Your body already knows how to run.",
+   "art": "shades",
+   "source": {
+    "name": "Schücker et al., J. of Sports Sciences, 2009",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19787539/"
+   },
+   "quiz": {
+    "q": "Where should attention go to run more economically?",
+    "options": [
+     "Your breathing",
+     "Your surroundings",
+     "Your leg movement"
+    ],
+    "answer": 1,
+    "why": "Focusing on the surroundings used less oxygen."
+   },
+   "tryIt": "On an easy run, spend five minutes looking for things around you instead of thinking about your form.",
+   "stopIf": "Bring your focus back near roads and on rough ground."
+  },
+  {
+   "id": "card-taper",
+   "type": "card",
+   "topic": "racing",
+   "checked": "2026-12-25",
+   "title": "Do less before a race, but keep it sharp",
+   "body": "An analysis of 27 studies points to a two-week taper. Cut your training volume by 41 to 60%, but keep the intensity and the number of sessions the same. Resting completely isn't the aim.",
+   "art": "taper",
+   "source": {
+    "name": "Bosquet et al., Med. Sci. Sports Exercise, 2007",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17762369/"
+   },
+   "quiz": {
+    "q": "What should you cut in a taper?",
+    "options": [
+     "Intensity",
+     "Volume",
+     "The number of sessions"
+    ],
+    "answer": 1,
+    "why": "Cut volume by 41 to 60%, and keep the rest."
+   },
+   "stat": "41 to 60%",
+   "statLabel": "less volume over about two weeks"
+  },
+  {
+   "id": "card-detraining",
+   "type": "card",
+   "topic": "body",
+   "checked": "2026-12-25",
+   "title": "Endurance fades faster than strength",
+   "body": "In highly trained athletes, less than four weeks without enough training brings a quick drop in VO2 max and blood volume. Strength holds up much better. People who started training recently lose less.",
+   "art": "hourglass",
+   "source": {
+    "name": "Mujika and Padilla, Sports Medicine, 2000",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10966148/"
+   },
+   "quiz": {
+    "q": "What drops quickest when highly trained athletes stop?",
+    "options": [
+     "Strength",
+     "VO2 max",
+     "Height"
+    ],
+    "answer": 1,
+    "why": "VO2 max and blood volume fall quickly, strength much less."
+   }
+  },
+  {
+   "id": "card-heat",
+   "type": "card",
+   "topic": "racing",
+   "checked": "2026-12-25",
+   "title": "Your body can learn to handle heat",
+   "body": "Experts say the most useful thing you can do before a hot race is to get used to heat. That means repeated sessions in it over one to two weeks. Start well hydrated, and limit how dehydrated you get.",
+   "art": "sun",
+   "source": {
+    "name": "Consensus statement, British Journal of Sports Medicine, 2015",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26069301/"
+   },
+   "quiz": {
+    "q": "How long does it take to adapt to heat?",
+    "options": [
+     "One day",
+     "One to two weeks",
+     "A full year"
+    ],
+    "answer": 1,
+    "why": "Repeated sessions over 1 to 2 weeks."
+   },
+   "stat": "1 to 2 weeks",
+   "statLabel": "of repeated sessions in the heat"
+  },
+  {
+   "id": "card-pacing",
+   "type": "card",
+   "topic": "racing",
+   "checked": "2026-12-25",
+   "title": "Even pace beats a heroic start",
+   "body": "In events that last more than about two minutes, times may improve when athletes spread their effort more evenly. In very long races, even trained athletes tend to slow down, so starting calm matters.",
+   "art": "watch",
+   "source": {
+    "name": "Abbiss and Laursen, Sports Medicine, 2008",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18278984/"
+   },
+   "quiz": {
+    "q": "For most longer events, which pacing looks best?",
+    "options": [
+     "Sprint, then hold on",
+     "Fairly even",
+     "Slow, slower, slowest"
+    ],
+    "answer": 1,
+    "why": "A more even spread may give better times."
+   },
+   "tryIt": "Run 4 km and try to make every kilometre within 5 seconds of the others.",
+   "stopIf": "Slow down if you are gasping before halfway."
+  },
+  {
+   "id": "card-if-then",
+   "type": "card",
+   "topic": "mindset",
+   "checked": "2026-12-25",
+   "title": "Turn a goal into an if-then plan",
+   "body": "Deciding exactly when and where you'll act helped adults become more active, across 13 trials. The effect was small and showed when people got reminders of their plan. \"If it's 7 am on Tuesday, then I run\" beats \"I'll run more\".",
+   "art": "note",
+   "source": {
+    "name": "Silva et al., PLoS One, 2018",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30427874/"
+   },
+   "quiz": {
+    "q": "Which one is an if-then plan?",
+    "options": [
+     "I'll run more",
+     "If it's 7 am, then I run",
+     "Running is good for me"
+    ],
+    "answer": 1,
+    "why": "It names the moment and the action."
+   },
+   "tryIt": "Write one if-then plan for tomorrow and put it where you will see it.",
+   "stopIf": "Swap it for a rest day if you are ill or hurt."
+  },
+  {
+   "id": "card-mental-fatigue",
+   "type": "card",
+   "topic": "mindset",
+   "checked": "2026-12-25",
+   "title": "A tired brain makes your legs feel heavier",
+   "body": "A review of 11 studies found that long, demanding mental work beforehand made endurance worse. Heart rate and oxygen use didn't change. The effort just felt harder. Strength and power held up.",
+   "art": "brain",
+   "source": {
+    "name": "Van Cutsem et al., Sports Medicine, 2017",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28044281/"
+   },
+   "quiz": {
+    "q": "What changes when you train with a tired brain?",
+    "options": [
+     "Your heart rate",
+     "How hard it feels",
+     "Your muscle size"
+    ],
+    "answer": 1,
+    "why": "Effort feels higher, so endurance suffers."
+   },
+   "tryIt": "Take 20 minutes with no screen before your next hard session, and log how it felt.",
+   "stopIf": "Skip the hard session if you are exhausted."
+  },
+  {
+   "id": "card-overtraining",
+   "type": "card",
+   "topic": "recovery",
+   "checked": "2026-12-25",
+   "title": "More training only works with enough recovery",
+   "body": "Sports science bodies in Europe and the US agree that hard training must be balanced with recovery. A short dip can lead to gains. Without recovery, fatigue, poor form and low mood can last. No single test can prove it, so watch how you feel.",
+   "art": "candle",
+   "source": {
+    "name": "European College of Sport Science and ACSM, 2013",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23247672/"
+   },
+   "quiz": {
+    "q": "How is overtraining confirmed?",
+    "options": [
+     "One blood test",
+     "No single test can prove it",
+     "A running watch"
+    ],
+    "answer": 1,
+    "why": "None of the markers meets every requirement."
+   }
+  },
+  {
+   "id": "card-sleep-you",
+   "type": "card",
+   "topic": "recovery",
+   "checked": "2026-12-25",
+   "title": "There is no perfect sleep number for everyone",
+   "body": "Experts recommend a personal approach over one rule for every athlete. In the wider population, regularly sleeping under 7 hours is linked with catching more colds and chest infections. Start from how rested you actually feel.",
+   "art": "alarm",
+   "source": {
+    "name": "Walsh et al., British Journal of Sports Medicine, 2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33144349/"
+   },
+   "quiz": {
+    "q": "What is under 7 hours of sleep linked with?",
+    "options": [
+     "More respiratory infections",
+     "Faster sprints",
+     "Better balance"
+    ],
+    "answer": 0,
+    "why": "Short sleep is linked with more infections."
+   },
+   "tryIt": "Go to bed 30 minutes earlier for three nights and log how you feel.",
+   "stopIf": "See a doctor if you regularly cannot sleep."
+  },
+  {
+   "id": "card-glutes",
+   "type": "card",
+   "topic": "body",
+   "checked": "2026-12-25",
+   "title": "Your biggest muscle is built for running",
+   "body": "The gluteus maximus is mostly quiet when you walk, even uphill. When you run it works much harder. It stops your upper body from tipping forward, and slows the leg that swings through.",
+   "art": "glute",
+   "source": {
+    "name": "Lieberman et al., J. of Experimental Biology, 2006",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16709916/"
+   },
+   "quiz": {
+    "q": "When does the gluteus maximus work hardest?",
+    "options": [
+     "Walking on the flat",
+     "Running",
+     "Standing"
+    ],
+    "answer": 1,
+    "why": "It is mostly quiet in walking and active in running."
+   }
+  },
+  {
+   "id": "card-achilles",
+   "type": "card",
+   "topic": "injury",
+   "checked": "2026-12-25",
+   "title": "Sore Achilles? Slow, heavy loading can help",
+   "body": "In 58 people with long-lasting Achilles tendon pain, slow heavy strength work and the classic heel-drop programme both worked well, even a year later. More people stuck with the heavy one. Get the pain diagnosed first, since other problems can feel similar.",
+   "art": "heel",
+   "source": {
+    "name": "Beyer et al., American J. of Sports Medicine, 2015",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26018970/"
+   },
+   "quiz": {
+    "q": "How did the two Achilles programmes compare?",
+    "options": [
+     "Both worked about equally well",
+     "Only heel drops worked",
+     "Neither worked"
+    ],
+    "answer": 0,
+    "why": "Both gave good, lasting results."
+   }
+  },
+  {
+   "id": "card-specific-goal",
+   "type": "card",
+   "topic": "mindset",
+   "checked": "2026-12-25",
+   "title": "Vague goals lose to specific ones",
+   "body": "In 13 studies of people who weren't active enough, setting a specific goal had a large effect on how much they moved. Programmes that didn't hand out rewards did even better than those that did.",
+   "art": "target",
+   "source": {
+    "name": "Garstang et al., J. of Physical Activity and Health, 2024",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38560998/"
+   },
+   "quiz": {
+    "q": "Which kind of goal had a large effect?",
+    "options": [
+     "A specific one",
+     "A vague one",
+     "A secret one"
+    ],
+    "answer": 0,
+    "why": "Every goal in those studies was specific."
+   },
+   "tryIt": "Rewrite one goal with a number and a date in it.",
+   "stopIf": "Move the date if your body needs longer."
+  },
+  {
+   "id": "card-habit-time",
+   "type": "card",
+   "topic": "mindset",
+   "checked": "2026-12-25",
+   "title": "A new habit takes about two months, or longer",
+   "body": "The 21-day rule doesn't hold up. A 2024 review found health habits can start to form within about two months, but people ranged from 4 to 335 days. Habits you choose yourself and do in the morning tended to be stronger.",
+   "art": "plant",
+   "source": {
+    "name": "Singh et al., Healthcare, 2024",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39685110/"
+   },
+   "quiz": {
+    "q": "How long can a new health habit take to form?",
+    "options": [
+     "Always 21 days",
+     "Anywhere from days to most of a year",
+     "Never less than a year"
+    ],
+    "answer": 1,
+    "why": "The range was 4 to 335 days."
+   },
+   "stat": "4 to 335",
+   "statLabel": "days, depending on the person"
+  },
+  {
+   "id": "card-bone-stress",
+   "type": "card",
+   "topic": "injury",
+   "checked": "2026-12-25",
+   "title": "Shin bone injuries need a slow way back",
+   "body": "After a stress injury to the shin bone, a review lists things to clear before running again, such as no tenderness on the bone and pain-free walking. Most returns start with walk-run intervals, adding distance before speed. Do this with a clinician.",
+   "art": "bone",
+   "source": {
+    "name": "George et al., Sports Medicine, 2024",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39141251/"
+   },
+   "quiz": {
+    "q": "What usually comes first when you return to running?",
+    "options": [
+     "Sprints",
+     "Walk-run intervals",
+     "A race"
+    ],
+    "answer": 1,
+    "why": "Start with walk-run, then distance, then speed."
+   }
+  },
+  {
+   "id": "card-mind-training",
+   "type": "card",
+   "topic": "mindset",
+   "checked": "2026-12-25",
+   "title": "Mental training helps, but the proof is shaky",
+   "body": "A big review found that mental skills training, mindfulness and imagery beat no training by a moderate amount. When only the strictest studies were kept, the benefit was no longer clear. It's worth trying, but be wary of anyone who promises results.",
+   "art": "flask",
+   "source": {
+    "name": "Reinebo et al., Sports Medicine, 2024",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37812334/"
+   },
+   "quiz": {
+    "q": "What happened when only the strictest studies were kept?",
+    "options": [
+     "The benefit grew",
+     "The benefit was no longer clear",
+     "They found harm"
+    ],
+    "answer": 1,
+    "why": "The effect was not stable."
+   }
+  },
+  {
+   "id": "card-kick",
+   "type": "card",
+   "topic": "swimming",
+   "checked": "2026-12-25",
+   "title": "Your kick adds about 10% in a sprint",
+   "body": "Eight men swam 25 metres flat out with and without their legs. Kicking added about 10% to top speed, partly by helping the arms work better. Your arms still do most of the work. This was sprinting, not distance swimming.",
+   "art": "fin",
+   "source": {
+    "name": "Deschodt et al., European J. of Applied Physiology, 1999",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10453920/"
+   },
+   "quiz": {
+    "q": "What gives most of your sprint speed in front crawl?",
+    "options": [
+     "Your arms",
+     "Your legs",
+     "Your breathing"
+    ],
+    "answer": 0,
+    "why": "The kick added about 10% on top of the arms."
+   },
+   "stat": "+10%",
+   "statLabel": "top speed with the kick"
+  },
+  {
+   "id": "card-cold-water",
+   "type": "card",
+   "topic": "swimming",
+   "checked": "2026-12-25",
+   "title": "Cold water can take your breath in seconds",
+   "body": "Lifeboat charity RNLI counts anything below 15°C as cold water. It makes you gasp, speeds up your breathing and strains your heart. The first shock passes in less than a minute. If you fall in, float on your back until you can control your breathing.",
+   "art": "wave",
+   "source": {
+    "name": "RNLI water safety",
+    "url": "https://rnli.org/water-safety/know-the-risks/cold-water-shock"
+   },
+   "quiz": {
+    "q": "You fall into cold water. What comes first?",
+    "options": [
+     "Swim hard for the shore",
+     "Float until your breathing settles",
+     "Take your shoes off"
+    ],
+    "answer": 1,
+    "why": "The shock passes in under a minute. Float first."
+   },
+   "stat": "15°C",
+   "statLabel": "and below counts as cold water"
+  },
+  {
+   "id": "card-swim-lungs",
+   "type": "card",
+   "topic": "swimming",
+   "checked": "2026-12-25",
+   "title": "Breathless and coughing in the water? Get out",
+   "body": "Hard open water swimming can, rarely, make fluid build up in the lungs, even in fit triathletes. Cold water and hard effort add to the risk. Most people improve quickly once they leave the water, but it can be deadly. Get out, get help, and never swim alone.",
+   "art": "buoy",
+   "source": {
+    "name": "StatPearls, US National Library of Medicine, 2026",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29763028/"
+   },
+   "quiz": {
+    "q": "You feel unusually breathless in open water. What do you do?",
+    "options": [
+     "Push through it",
+     "Get out and get help",
+     "Swim faster to warm up"
+    ],
+    "answer": 1,
+    "why": "Leaving the water and getting help comes first."
+   }
+  },
+  {
+   "id": "card-disclose",
+   "type": "card",
+   "topic": "creator",
+   "checked": "2026-12-25",
+   "title": "Got free shoes? You have to say so",
+   "body": "US rules say you must make it obvious when a brand gave you money, free products or a discount. In a video, say it in the video itself, not only in the description. Simple words like \"ad\" or \"sponsored\" work. Other countries have their own rules, so check yours.",
+   "art": "adtag",
+   "source": {
+    "name": "US Federal Trade Commission",
+    "url": "https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers"
+   },
+   "quiz": {
+    "q": "Where should a video sponsorship be disclosed?",
+    "options": [
+     "Only in the description",
+     "In the video itself",
+     "On your profile page"
+    ],
+    "answer": 1,
+    "why": "Say it in the video, where people will notice."
+   }
+  },
+  {
+   "id": "card-retention",
+   "type": "card",
+   "topic": "creator",
+   "checked": "2026-12-25",
+   "title": "Let the graph tell you where people leave",
+   "body": "YouTube's retention report shows when viewers stay, rewatch or go. A flat line means they are watching. A dip means they skipped or left at that moment. A spike means they rewatched or shared it. It needs at least 100 views and a video of 60 seconds.",
+   "art": "graph",
+   "source": {
+    "name": "YouTube Help",
+    "url": "https://support.google.com/youtube/answer/9314415"
+   },
+   "quiz": {
+    "q": "What does a dip in the retention graph mean?",
+    "options": [
+     "People left or skipped there",
+     "People rewatched it",
+     "The video is loading"
+    ],
+    "answer": 0,
+    "why": "A dip shows where viewers left or skipped."
+   },
+   "tryIt": "Watch one video you love and write down the moment you wanted to leave, or why you stayed.",
+   "stopIf": "One video is enough. This is research, not scrolling."
+  },
+  {
+   "id": "card-titles",
+   "type": "card",
+   "topic": "creator",
+   "checked": "2026-12-25",
+   "title": "Put the important words first",
+   "body": "Viewers may only see part of your title, so YouTube suggests keeping it short, with the key words near the start. Keep it accurate too, because people stop watching when a title misleads them. YouTube says 90% of its best-performing videos use a custom thumbnail.",
+   "art": "thumb",
+   "source": {
+    "name": "YouTube Help",
+    "url": "https://support.google.com/youtube/answer/12340300"
+   },
+   "quiz": {
+    "q": "Where do the key words in a title belong?",
+    "options": [
+     "At the end",
+     "Near the start",
+     "In all capitals"
+    ],
+    "answer": 1,
+    "why": "People may only see the first part."
+   },
+   "tryIt": "Write five titles for a video about something you learned today. Pick the shortest clear one.",
+   "stopIf": "Stop at five. Done beats perfect."
+  },
+  {
+   "id": "card-partner",
+   "type": "card",
+   "topic": "creator",
+   "checked": "2026-12-25",
+   "title": "What it takes to earn from YouTube ads",
+   "body": "As of December 2026, you need 1,000 subscribers plus either 4,000 watch hours in 12 months or 10 million Shorts views in 90 days. Then YouTube reviews your channel. Views in the Shorts feed don't count towards the watch hours.",
+   "art": "money",
+   "source": {
+    "name": "YouTube Help",
+    "url": "https://support.google.com/youtube/answer/72851"
+   },
+   "quiz": {
+    "q": "How many subscribers do you need before YouTube shares ad income?",
+    "options": [
+     "100",
+     "1,000",
+     "100,000"
+    ],
+    "answer": 1,
+    "why": "1,000, plus enough watch hours or Shorts views."
+   },
+   "stat": "1,000",
+   "statLabel": "subscribers, plus watch time"
+  },
+  {
+   "id": "video-zqxquvhwumg",
+   "type": "video",
+   "topic": "swimming",
+   "checked": "2026-12-25",
+   "transcriptChecked": "2026-12-25",
+   "videoId": "zqxQ_VHw_mg",
+   "title": "Breathe without lifting your head",
+   "source": {
+    "name": "Effortless Swimming",
+    "url": "https://www.youtube.com/shorts/zqxQ_VHw_mg"
+   }
+  },
+  {
+   "id": "video-6uuijb5uy8s",
+   "type": "video",
+   "topic": "swimming",
+   "checked": "2026-12-25",
+   "transcriptChecked": "2026-12-25",
+   "videoId": "6_Uijb5Uy8s",
+   "title": "How deep should your hand be?",
+   "source": {
+    "name": "Effortless Swimming",
+    "url": "https://www.youtube.com/shorts/6_Uijb5Uy8s"
+   }
+  },
+  {
+   "id": "video-juqojxbbjei",
+   "type": "video",
+   "topic": "swimming",
+   "checked": "2026-12-25",
+   "transcriptChecked": "2026-12-25",
+   "videoId": "JuqoJxBbjeI",
+   "title": "Straight pull or S-shaped pull?",
+   "source": {
+    "name": "Effortless Swimming",
+    "url": "https://www.youtube.com/shorts/JuqoJxBbjeI"
+   }
+  },
+  {
+   "id": "video-axroonxywwu",
+   "type": "video",
+   "topic": "swimming",
+   "checked": "2026-12-25",
+   "transcriptChecked": "2026-12-25",
+   "videoId": "AxROONXyWWU",
+   "title": "How often should you breathe?",
+   "source": {
+    "name": "Effortless Swimming",
+    "url": "https://www.youtube.com/shorts/AxROONXyWWU"
+   }
+  },
+  {
+   "id": "video-owh0hg6vjeu",
+   "type": "video",
+   "topic": "swimming",
+   "checked": "2026-12-25",
+   "transcriptChecked": "2026-12-25",
+   "videoId": "OWH0Hg6VJeU",
+   "title": "Don't rush the pull",
+   "source": {
+    "name": "Effortless Swimming",
+    "url": "https://www.youtube.com/shorts/OWH0Hg6VJeU"
+   }
+  },
+  {
+   "id": "video-grsei5e1v8i",
+   "type": "video",
+   "topic": "swimming",
+   "checked": "2026-12-25",
+   "transcriptChecked": "2026-12-25",
+   "videoId": "grseI5e1V8I",
+   "title": "Catch, pull and finish, step by step",
+   "source": {
+    "name": "Global Triathlon Network",
+    "url": "https://www.youtube.com/shorts/grseI5e1V8I"
+   }
+  },
+  {
+   "id": "video-dwwyp9ucbik",
+   "type": "video",
+   "topic": "running",
+   "checked": "2026-12-25",
+   "transcriptChecked": "2026-12-25",
+   "videoId": "DwWyP9UcbIk",
+   "title": "Do you need a 1% treadmill incline?",
+   "source": {
+    "name": "The Running Channel",
+    "url": "https://www.youtube.com/shorts/DwWyP9UcbIk"
+   }
+  },
+  {
+   "id": "video-bmbdtreak2i",
+   "type": "video",
+   "topic": "running",
+   "checked": "2026-12-25",
+   "transcriptChecked": "2026-12-25",
+   "videoId": "BmBdtreAk2I",
+   "title": "VO2 max is about easy running too",
+   "source": {
+    "name": "The Running Channel",
+    "url": "https://www.youtube.com/shorts/BmBdtreAk2I"
+   }
+  },
+  {
+   "id": "video-xlugccx5ec4",
+   "type": "video",
+   "topic": "cycling",
+   "checked": "2026-12-25",
+   "transcriptChecked": "2026-12-25",
+   "videoId": "XL_gCcx5Ec4",
+   "title": "Why a runner needs a bike fit",
+   "source": {
+    "name": "Global Triathlon Network",
+    "url": "https://www.youtube.com/shorts/XL_gCcx5Ec4"
+   }
+  },
+  {
+   "id": "video-5padavnmjgm",
+   "type": "video",
+   "topic": "strength",
+   "checked": "2026-12-25",
+   "transcriptChecked": "2026-12-25",
+   "videoId": "5paDavNMjGM",
+   "title": "How to do Copenhagen planks",
+   "source": {
+    "name": "E3 Rehab",
+    "url": "https://www.youtube.com/shorts/5paDavNMjGM"
+   }
+  },
+  {
+   "id": "video-mdkg8ebrojo",
+   "type": "video",
+   "topic": "strength",
+   "checked": "2026-12-25",
+   "transcriptChecked": "2026-12-25",
+   "videoId": "mdkg8eBROJo",
+   "title": "When bird dogs get too easy",
+   "source": {
+    "name": "E3 Rehab",
+    "url": "https://www.youtube.com/shorts/mdkg8eBROJo"
+   }
+  },
+  {
+   "id": "video-4rkdrlicqvg",
+   "type": "video",
+   "topic": "strength",
+   "checked": "2026-12-25",
+   "transcriptChecked": "2026-12-25",
+   "videoId": "4RKdrliCqvg",
+   "title": "Are sit-ups really bad for you?",
+   "source": {
+    "name": "E3 Rehab",
+    "url": "https://www.youtube.com/shorts/4RKdrliCqvg"
+   }
+  },
+  {
+   "id": "video-kymql-idwxw",
+   "type": "video",
+   "topic": "injury",
+   "checked": "2026-12-25",
+   "transcriptChecked": "2026-12-25",
+   "videoId": "KymqL-idWXw",
+   "title": "Training around pain with split squats",
+   "source": {
+    "name": "E3 Rehab",
+    "url": "https://www.youtube.com/shorts/KymqL-idWXw"
+   }
+  },
+  {
+   "id": "video-o3iert-olqe",
+   "type": "video",
+   "topic": "injury",
+   "checked": "2026-12-25",
+   "transcriptChecked": "2026-12-25",
+   "videoId": "o3IeRt-olqE",
+   "title": "Five steps to better ankle mobility",
+   "source": {
+    "name": "E3 Rehab",
+    "url": "https://www.youtube.com/shorts/o3IeRt-olqE"
+   }
+  },
+  {
+   "id": "video-afqlvojh1rq",
+   "type": "video",
+   "topic": "body",
+   "checked": "2026-12-25",
+   "transcriptChecked": "2026-12-25",
+   "videoId": "aFQLvojH1rQ",
+   "title": "The problem with posture exercises",
+   "source": {
+    "name": "E3 Rehab",
+    "url": "https://www.youtube.com/shorts/aFQLvojH1rQ"
+   }
+  },
+  {
+   "id": "video-cjgvysxnfx0",
+   "type": "video",
+   "topic": "body",
+   "checked": "2026-12-25",
+   "transcriptChecked": "2026-12-25",
+   "videoId": "CJgvySXNfX0",
+   "title": "What the muscles in your feet do",
+   "source": {
+    "name": "E3 Rehab",
+    "url": "https://www.youtube.com/shorts/CJgvySXNfX0"
+   }
+  },
+  {
+   "id": "video-x39uuedzadu",
+   "type": "video",
+   "topic": "body",
+   "checked": "2026-12-25",
+   "transcriptChecked": "2026-12-25",
+   "videoId": "X39_uedzaDU",
+   "title": "Pronation is normal. Here is why.",
+   "source": {
+    "name": "E3 Rehab",
+    "url": "https://www.youtube.com/shorts/X39_uedzaDU"
+   }
+  },
+  {
+   "id": "story-redmond",
+   "type": "story",
+   "topic": "stories",
+   "checked": "2026-12-25",
+   "title": "He tore his hamstring. His dad ran onto the track.",
+   "short": "Redmond",
+   "pages": [
+    "Barcelona, 1992. Derek Redmond has the fastest time in his 400 metres heat. Now it's the Olympic semi-final.",
+    "On the back straight, his hamstring tears. The race is over for him.",
+    "He gets up. He starts to hobble towards the line.",
+    "A man runs down from the stands and pushes past the officials. It's his dad, Jim.",
+    "They finish the lap together, with Derek in tears on his father's shoulder. The stadium stands up for them.",
+    "You don't always get the race you trained for. You still get to choose how you finish it."
+   ],
+   "art": [
+    "hero",
+    "fall",
+    "fall",
+    "arms",
+    "arms",
+    "finish2"
+   ],
+   "source": {
+    "name": "NBC News, 2022",
+    "url": "https://www.nbcnews.com/news/sports/jim-redmond-helped-son-cross-finish-line-1992-olympics-dies-81-rcna50906"
+   },
+   "source2": {
+    "name": "CBS News, 2016",
+    "url": "https://www.cbsnews.com/news/olympics-moment-derek-redmond-finishes-400m-dad-barcelona/"
+   }
+  },
+  {
+   "id": "story-brownlee",
+   "type": "story",
+   "topic": "stories",
+   "checked": "2026-12-25",
+   "title": "He could have run past his brother. He carried him.",
+   "short": "Brownlees",
+   "pages": [
+    "Cozumel, 2016. The last race of the triathlon season. Jonny Brownlee can win the world title.",
+    "Close to the finish, the heat gets him. He starts to wobble across the road.",
+    "His brother Alistair, the Olympic champion, is right behind. He could run past.",
+    "He puts an arm around Jonny and runs him towards the line, stride for stride. Another athlete goes by and wins.",
+    "Jonny is second, Alistair third. Jonny misses the world title by just four points.",
+    "Alistair said he had once been in that state himself, and swore he'd help anyone he saw in it."
+   ],
+   "art": [
+    "hero",
+    "sun",
+    "arms",
+    "arms",
+    "podium",
+    "arms"
+   ],
+   "source": {
+    "name": "World Triathlon, 2016",
+    "url": "https://triathlon.org/news/mola-crowned-the-2016-itu-world-champion"
+   }
+  },
+  {
+   "id": "story-switzer",
+   "type": "story",
+   "topic": "stories",
+   "checked": "2026-12-25",
+   "title": "They tried to pull her off the course",
+   "short": "Switzer",
+   "pages": [
+    "Boston, 1967. Many people believe women can't run a marathon.",
+    "Kathrine Switzer is 20. She enters as K.V. Switzer, and gets number 261.",
+    "Early in the race, an official jumps down, grabs at her and tries to tear off her number.",
+    "Her boyfriend knocks him away. She is scared, and she keeps running.",
+    "She finishes, the first woman to officially run the Boston Marathon.",
+    "Fifty years later, aged 70, she ran it again with the same number. This time, people cheered."
+   ],
+   "art": [
+    "bib",
+    "bib",
+    "bib",
+    "hero",
+    "finish2",
+    "bib"
+   ],
+   "source": {
+    "name": "NPR, 2017",
+    "url": "https://www.npr.org/sections/thetwo-way/2017/04/17/524381271/first-woman-to-wear-a-boston-bib-races-again-50-years-later"
+   }
+  },
+  {
+   "id": "story-holness",
+   "type": "story",
+   "topic": "stories",
+   "checked": "2026-12-25",
+   "title": "His dad quit his job to coach him",
+   "short": "Sam Holness",
+   "pages": [
+    "Sam Holness is a British triathlete. He is autistic, and he has a degree in sports science.",
+    "His dad Tony left his job to help him prepare.",
+    "In 2021 they went to the half Ironman world championship in Utah.",
+    "That day brought rain, lightning and even a sandstorm. His parents could only wait.",
+    "Sam finished in 5 hours and 44 minutes, the first athlete known to have autism to do it.",
+    "His mum and dad cried. Sam said he couldn't wait to get back to training."
+   ],
+   "art": [
+    "swim",
+    "bike",
+    "bike",
+    "storm",
+    "finish2",
+    "podium"
+   ],
+   "source": {
+    "name": "CBS News, 2021",
+    "url": "https://www.cbsnews.com/news/sam-holness-ironman-triathlon-autism/"
+   }
+  },
+  {
+   "id": "story-twins",
+   "type": "story",
+   "topic": "stories",
+   "checked": "2026-12-25",
+   "title": "Twins, born too early, finished an Ironman together",
+   "short": "Team Twin",
+   "pages": [
+    "Steen and Peder Mondrup are twins, born three months early.",
+    "Peder has cerebral palsy and has used a wheelchair all his life. Steen can run.",
+    "For five years they shared one dream: an Ironman, together.",
+    "In Copenhagen, Steen towed Peder in a boat for 2.4 miles, rode with him for 112, then pushed his chair for a marathon.",
+    "At one point they were close to missing the cut-off. They kept believing.",
+    "15 hours, 42 minutes and 38 seconds. Two brothers, one finish line."
+   ],
+   "art": [
+    "push",
+    "push",
+    "tow",
+    "tow",
+    "clock",
+    "push"
+   ],
+   "source": {
+    "name": "NBC Sports",
+    "url": "https://www.nbcsports.com/olympics/news/cerebral-palsy-ironman-twin-copenhagen-triathlon"
+   }
   }
  ],
  "traps": [
@@ -731,6 +1903,132 @@
    "true": false,
    "card": "card-never-twice",
    "why": "One miss is an accident. Aim not to miss twice."
+  },
+  {
+   "id": "nordic-1",
+   "text": "The Nordic exercise can roughly halve hamstring injuries.",
+   "true": true,
+   "card": "card-nordic",
+   "why": "Programmes with it had up to 51% fewer."
+  },
+  {
+   "id": "foot-1",
+   "text": "Foot strengthening protects runners within a week.",
+   "true": false,
+   "card": "card-foot-core",
+   "why": "It took 4 to 8 months of training to show."
+  },
+  {
+   "id": "music-1",
+   "text": "Slow music boosts performance more than fast music.",
+   "true": false,
+   "card": "card-music",
+   "why": "Faster music had the bigger effect."
+  },
+  {
+   "id": "music-2",
+   "text": "Music can make exercise feel easier.",
+   "true": true,
+   "card": "card-music",
+   "why": "Faster music had the bigger effect."
+  },
+  {
+   "id": "taper-1",
+   "text": "Before a race you should cut intensity and keep the volume.",
+   "true": false,
+   "card": "card-taper",
+   "why": "Cut volume by 41 to 60%, and keep the rest."
+  },
+  {
+   "id": "detrain-1",
+   "text": "When you stop training, strength fades faster than endurance.",
+   "true": false,
+   "card": "card-detraining",
+   "why": "VO2 max and blood volume fall quickly, strength much less."
+  },
+  {
+   "id": "heat-1",
+   "text": "You can adapt to heat in one to two weeks.",
+   "true": true,
+   "card": "card-heat",
+   "why": "Repeated sessions over 1 to 2 weeks."
+  },
+  {
+   "id": "brain-1",
+   "text": "Hard mental work beforehand can make a run feel harder.",
+   "true": true,
+   "card": "card-mental-fatigue",
+   "why": "Effort feels higher, so endurance suffers."
+  },
+  {
+   "id": "habit-1",
+   "text": "It takes 21 days to build a habit.",
+   "true": false,
+   "card": "card-habit-time",
+   "why": "The range was 4 to 335 days."
+  },
+  {
+   "id": "glute-1",
+   "text": "Your biggest glute muscle works much harder in running than in walking.",
+   "true": true,
+   "card": "card-glutes",
+   "why": "It is mostly quiet in walking and active in running."
+  },
+  {
+   "id": "kick-1",
+   "text": "In front crawl, your legs give most of your speed.",
+   "true": false,
+   "card": "card-kick",
+   "why": "The kick added about 10% on top of the arms."
+  },
+  {
+   "id": "cold-1",
+   "text": "If you fall into cold water, swim as hard as you can straight away.",
+   "true": false,
+   "card": "card-cold-water",
+   "why": "The shock passes in under a minute. Float first."
+  },
+  {
+   "id": "iron-1",
+   "text": "It is smart to get a blood test before taking iron.",
+   "true": true,
+   "card": "card-iron",
+   "why": "A blood test tells you whether you need it."
+  },
+  {
+   "id": "ad-1",
+   "text": "A free pair of shoes counts as something you must disclose.",
+   "true": true,
+   "card": "card-disclose",
+   "why": "Say it in the video, where people will notice."
+  },
+  {
+   "id": "dip-1",
+   "text": "A dip in a retention graph means people loved that part.",
+   "true": false,
+   "card": "card-retention",
+   "why": "A dip shows where viewers left or skipped."
+  },
+  {
+   "id": "look-1",
+   "text": "Focusing on your surroundings can make running more economical.",
+   "true": true,
+   "card": "card-look-out",
+   "why": "Focusing on the surroundings used less oxygen."
+  },
+  {
+   "id": "pace-1",
+   "text": "Going out as fast as you can is the best plan for a 10K.",
+   "true": false,
+   "card": "card-pacing",
+   "why": "A more even spread may give better times."
+  },
+  {
+   "id": "saddle-1",
+   "text": "A small change in saddle height barely affects the knee.",
+   "true": false,
+   "card": "card-saddle",
+   "why": "25 to 30 degrees is the suggested starting point."
   }
  ]
 }
