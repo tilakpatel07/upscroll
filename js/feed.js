@@ -1,8 +1,10 @@
 import { el, icon, toast } from './dom.js';
 import { readTimeMs, pickTries } from './session.js';
-import { createVideo } from './video.js';
+import { art } from './art.js';
 
-export function openFeed({ root, set, topics, store, music, single = false, onAgain, onClose }) {
+const SLOW = 'Slow to load. Open in YouTube';
+
+export function openFeed({ root, video, scroller, set, topics, store, music, single = false, onAgain, onClose }) {
   let active = -1, timer = null, started = 0, left = 0, held = false, closed = false;
   let auto = store.getPref('auto', false), sound = store.getPref('music', true);
   music.setEnabled(sound);
@@ -27,44 +29,55 @@ export function openFeed({ root, set, topics, store, music, single = false, onAg
   };
   const link = (s) => el('a', { class: 'source', href: s.url, target: '_blank', rel: 'noopener' }, `Source: ${s.name}`);
 
+  const chip = () => el('button', { class: 'track', 'aria-label': 'Change the track', on: { click: () => { music.skip(); if (!sound) musicBtn.click(); } } }, icon('music'), el('span', {}, ''));
+  let looks = 0;
   function cardSlide(item) {
-    const acts = actions(item);
+    const acts = actions(item), look = ['paper', 'ink', 'mist'][looks++ % 3];
     const bars = item.bars && el('div', { class: 'bars' }, el('p', { class: 'barslabel' }, item.barsLabel || ''),
-      item.bars.map(b => el('div', { class: 'bar' }, el('span', {}, b.label), el('i', { style: `width:${b.value}%` }), el('em', {}, b.text))));
-    const s = el('section', { class: `slide card t-${item.topic}` },
-      el('div', { class: 'content' }, el('p', { class: 'topic' }, topics[item.topic]), el('h2', {}, item.title),
-        item.stat && el('p', { class: 'stat' }, item.stat, el('small', {}, item.statLabel)), bars,
+      item.bars.map(b => el('div', { class: 'bar' }, el('span', {}, b.label), el('em', {}, b.text), el('div', { class: 'rail' }, el('i', { style: `width:${b.value}%` })))));
+    const s = el('section', { class: `slide card ${look}${item.topic === 'books' ? ' serif' : ''}` },
+      el('div', { class: 'panel' }, art(item.art, item.topic), el('span', { class: 'topic' }, topics[item.topic])),
+      el('div', { class: 'content' }, el('h2', {}, item.title),
+        item.stat && el('p', { class: 'stat' }, el('b', {}, item.stat), el('small', {}, item.statLabel)), bars,
         el('p', { class: 'body' }, item.body), link(item.source)),
-      acts);
+      el('div', { class: 'foot' }, chip(), acts));
     let last = 0;
-    s.querySelector('.content').addEventListener('click', (e) => {
-      if (e.target.closest('a')) return;
-      const now = Date.now(); if (now - last < 350 && !has('liked', item.id)) acts.like.click(); last = now;
+    s.addEventListener('click', (e) => {
+      if (e.target.closest('a,button')) return;
+      const now = Date.now();
+      if (now - last < 350) { if (!has('liked', item.id)) acts.like.click(); const h = el('div', { class: 'burst' }, icon('like')); s.append(h); setTimeout(() => h.remove(), 800); last = 0; } else last = now;
     });
     return s;
   }
   function videoSlide(item) {
+    const soundBtn = el('button', { class: 'hint idle' });
+    soundBtn.addEventListener('click', () => {
+      if (soundBtn.dataset.msg === SLOW) { window.open(`https://www.youtube.com/shorts/${item.videoId}`, '_blank', 'noopener'); return; }
+      video.unmute(); setTimeout(() => { if (steps[active]?.node.contains(soundBtn) && !soundBtn.classList.contains('idle') && !soundBtn.dataset.tried) { soundBtn.dataset.tried = '1'; soundBtn.textContent = 'Tap the video itself for sound'; } }, 900); });
     return el('section', { class: 'slide video' },
-      el('div', { class: 'slot', style: `background-image:url(https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg)` }),
-      el('div', { class: 'under' }, el('h2', {}, item.videoTitle || item.title),
-        el('p', { class: 'by' }, item.source.name, ' · ', topics[item.topic]), el('p', { class: 'hint', hidden: true }), actions(item)));
+      el('div', { class: 'slot' }, el('span', {}, 'Loading video')),
+      el('div', { class: 'under' }, soundBtn, el('h2', {}, item.videoTitle || item.title),
+        el('p', { class: 'by' }, item.source.name, ' · ', topics[item.topic]), actions(item)));
   }
   function storyPages(item) {
-    const first = item.pages.map((text, i) => {
+    const first = item.pages.map((words, i) => {
       const lastPage = i === item.pages.length - 1;
-      return el('section', { class: `slide card story p${i % 4}` },
-        el('div', { class: 'content' }, el('p', { class: 'topic' }, `True story · ${i + 1} of ${item.pages.length}`), i === 0 && el('h2', {}, item.title), el('p', { class: 'big' }, text),
-          lastPage && [link(item.source), item.source2 && link(item.source2)]),
-        lastPage ? actions(item) : null);
+      return el('section', { class: `slide card story serif ${i % 2 ? 'ink' : 'paper'}` },
+        el('div', { class: 'panel' }, art(Array.isArray(item.art) ? item.art[i] : item.art, item.topic), el('span', { class: 'topic' }, `True story ${i + 1}/${item.pages.length}`)),
+        el('div', { class: 'content' }, i === 0 && el('h2', {}, item.title), el('p', { class: 'big' }, words),
+          lastPage && el('div', { class: 'links' }, link(item.source), item.source2 && link(item.source2))),
+        el('div', { class: 'foot' }, chip(), lastPage ? actions(item) : null));
     });
     return item.videoId ? [...first, videoSlide({ ...item, source: { name: 'IRONMAN Triathlon', url: item.source.url } })] : first;
   }
   function endSlide() {
     const tries = pickTries(set);
-    return el('section', { class: 'slide card end' }, el('div', { class: 'content' },
-      el('p', { class: 'topic' }, single ? 'The end' : 'Set done'), el('h2', {}, single ? 'Carry that into today.' : "That's your set."),
-      tries.length > 0 && el('h3', {}, 'Try one of these'),
-      tries.map(t => el('div', { class: 'try' }, el('p', {}, t.tryIt), el('small', {}, t.stopIf))),
+    return el('section', { class: 'slide card ink end' }, el('div', { class: 'content' },
+      el('div', { class: 'ring' }, icon('check')),
+      el('h2', {}, single ? 'Carry that into today.' : 'Set done.'),
+      tries.length > 0 && el('p', { class: 'endlead' }, 'Now go and feel it for yourself.'),
+      tries.map(t => { const b = el('button', { class: 'try', 'aria-pressed': String(has('done', t.id)) }, el('span', {}, el('b', {}, t.tryIt), el('small', {}, t.stopIf)), el('i', {}, icon('check')));
+        b.addEventListener('click', () => { const on = !has('done', t.id); store.record(on ? 'done' : 'undone', t.id); b.setAttribute('aria-pressed', String(on)); }); return b; }),
       el('button', { class: 'primary', on: { click: () => close(onClose) } }, 'Done for now'),
       !single && el('button', { class: 'ghost', on: { click: () => close(onAgain) } }, 'Start another set')));
   }
@@ -81,18 +94,24 @@ export function openFeed({ root, set, topics, store, music, single = false, onAg
 
   const autoBtn = el('button', { class: 'pill', 'aria-pressed': String(auto) }, icon('auto'), 'Auto');
   const musicBtn = el('button', { class: 'pill', 'aria-pressed': String(sound) }, icon('music'), 'Music');
-  const bar = el('i'); const count = el('span', { class: 'count' });
-  const top = el('header', { class: 'feedtop' }, el('button', { class: 'pill', 'aria-label': 'Close', on: { click: () => close(onClose) } }, icon('close')), count, musicBtn, autoBtn, el('div', { class: 'progress' }, bar));
-  const scroller = el('div', { class: 'scroller' }, steps.map(s => s.node));
-  root.replaceChildren(top, scroller);
+  const marks = el('div', { class: 'marks' }); const count = el('span', { class: 'count' });
+  const top = el('header', { class: 'feedtop' }, el('button', { class: 'pill', 'aria-label': 'Close', on: { click: () => close(onClose) } }, icon('close')), count, musicBtn, autoBtn, marks);
+  marks.append(...steps.slice(0, -1).map(() => el('span', {}, el('i'))));
+  let bar = marks.querySelector('i');
+  root.querySelector('.feedtop')?.remove(); scroller.querySelectorAll('.slide').forEach(n => n.remove());
+  root.prepend(top); scroller.append(...steps.map(s => s.node)); scroller.scrollTop = 0;
+  const off = new AbortController(), life = { signal: off.signal };
 
-  const video = createVideo(scroller, {
+  video.listen({
     onEnded: () => { if (auto) next(); },
     onPlaying: () => hint(''),
-    onBlocked: () => hint('Tap the video to play it with sound.'),
+    onMuted: () => hint('Tap for sound'),
+    onSlow: () => hint(SLOW),
+    onNeedsTap: () => hint('Tap the video to play it'),
     onError: () => { hint("This video can't play right now. Swipe on."); if (auto) setTimeout(next, 2500); },
   });
-  function hint(msg) { const h = steps[active]?.node.querySelector('.hint'); if (h) { h.textContent = msg; h.hidden = !msg; } }
+  function hint(msg) { const h = steps[active]?.node.querySelector('.hint'); if (h && h.dataset.msg !== msg) { h.dataset.msg = msg; h.textContent = (h.dataset.tried && msg === 'Tap for sound') ? 'Tap the video itself for sound' : msg; h.classList.toggle('idle', !msg); } }
+  music.onChange((t) => root.querySelectorAll('.track span').forEach(n => { n.textContent = `${t.title} · ${t.artist}`; }));
   function go(i) { const s = steps[i]; if (s) scroller.scrollTo({ top: s.node.offsetTop, behavior: 'smooth' }); }
   function next() { if (!closed && active < steps.length - 1) go(active + 1); }
 
@@ -110,31 +129,34 @@ export function openFeed({ root, set, topics, store, music, single = false, onAg
   function activate(i) {
     if (i === active || closed) return;
     active = i; held = false; const s = steps[i];
-    stopTimer(); bar.style.width = '0';
-    count.textContent = s.kind === 'end' ? '' : `${i + 1} / ${steps.length - 1}`;
+    stopTimer();
+    [...marks.children].forEach((m, k) => { m.firstChild.style.transition = 'none'; m.firstChild.style.width = k < i ? '100%' : '0'; });
+    bar = marks.children[Math.min(i, marks.children.length - 1)].firstChild;
+    top.className = `feedtop ${s.kind === 'video' ? 'ink' : ['ink', 'mist'].find(c => s.node.classList.contains(c)) || 'paper'}`;
+    count.textContent = s.kind === 'end' ? '' : `${i + 1}/${steps.length - 1}`;
+    if (s.kind !== 'end' && !(auto && s.ms)) bar.style.width = '100%';
     if (s.item && !s.repeat) store.record('seen', s.item.id);
     if (s.kind === 'end' && !single) store.record('set-done');
     if (s.kind === 'video') { music.pause(); hint(''); video.show(s.item.videoId, s.node.querySelector('.slot')); }
-    else { video.stop(); music.play(s.kind === 'card' ? 'card' : 'story'); if (auto && s.ms) runTimer(s.ms); }
+    else { video.stop(); music.play(s.kind === 'story' ? 'story' : 'card', s.kind === 'card'); if (auto && s.ms) runTimer(s.ms); }
   }
 
   const nearest = () => { const h = scroller.clientHeight; if (h) activate(Math.max(0, Math.min(steps.length - 1, Math.round(scroller.scrollTop / h)))); };
   let settle;
-  scroller.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(nearest, 90); }, { passive: true });
-  scroller.addEventListener('pointerdown', hold); for (const e of ['pointerup', 'pointercancel']) scroller.addEventListener(e, release);
+  scroller.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(nearest, 90); }, { passive: true, ...life });
+  scroller.addEventListener('pointerdown', hold, life); for (const e of ['pointerup', 'pointercancel']) scroller.addEventListener(e, release, life);
   autoBtn.addEventListener('click', () => {
     auto = !auto; store.setPref('auto', auto); autoBtn.setAttribute('aria-pressed', String(auto)); toast(auto ? 'Auto scroll on' : 'Auto scroll off');
-    if (auto && steps[active].ms) runTimer(steps[active].ms); else { stopTimer(); bar.style.width = '0'; }
+    if (auto && steps[active].ms) runTimer(steps[active].ms); else { stopTimer(); bar.style.width = '100%'; }
   });
-  musicBtn.addEventListener('click', () => { sound = !sound; store.setPref('music', sound); music.setEnabled(sound); musicBtn.setAttribute('aria-pressed', String(sound)); toast(sound ? `Playing ${music.title() || 'music'}` : 'Music off. Play your own.'); });
-  const onVisible = () => { if (document.hidden) { music.hold(); video.pause(); hold(); } else if (steps[active]?.kind !== 'video') { music.resume(); release(); } };
+  musicBtn.addEventListener('click', () => { sound = !sound; store.setPref('music', sound); music.setEnabled(sound); musicBtn.setAttribute('aria-pressed', String(sound)); toast(sound ? 'Music on' : 'Music off. Play your own.'); });
+  const onVisible = () => { if (document.hidden) { music.hold(); video.pause(); hold(); } else if (steps[active]?.kind === 'video') video.resume(); else { music.resume(); release(); } };
   const onResize = () => { const s = steps[active]; if (!s) return; scroller.scrollTop = s.node.offsetTop; if (s.kind === 'video') video.place(s.node.querySelector('.slot')); };
   const onKey = (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); next(); } if (e.key === 'ArrowUp') { e.preventDefault(); go(active - 1); } if (e.key === 'Escape') close(onClose); };
-  document.addEventListener('visibilitychange', onVisible); addEventListener('resize', onResize); addEventListener('keydown', onKey);
+  document.addEventListener('visibilitychange', onVisible, life); addEventListener('resize', onResize, life); addEventListener('keydown', onKey, life);
 
   function close(then) {
-    if (closed) return; closed = true; stopTimer(); clearTimeout(settle); music.pause(); video.destroy();
-    document.removeEventListener('visibilitychange', onVisible); removeEventListener('resize', onResize); removeEventListener('keydown', onKey);
+    if (closed) return; closed = true; stopTimer(); clearTimeout(settle); music.pause(); video.listen({}); video.stop(); off.abort();
     then();
   }
   activate(0);

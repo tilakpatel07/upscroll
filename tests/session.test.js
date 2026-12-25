@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildSet, readTimeMs, summarise, pickTries } from '../js/session.js';
+import { buildSet, readTimeMs, summarise, pickTries, createShuffle } from '../js/session.js';
 
 const card = (id, topic = 'running') => ({ id, type: 'card', topic, title: 't', body: 'b' });
 const video = (id, topic = 'swimming') => ({ id, type: 'video', topic, title: 't' });
@@ -46,9 +46,18 @@ test('reading time grows with length and stays between 7 and 30 seconds', () => 
 test('events become current state, and undo works', () => {
   const s = summarise([{ type: 'like', itemId: 'a' }, { type: 'save', itemId: 'a' }, { type: 'unlike', itemId: 'a' },
     { type: 'less', itemId: 'b' }, { type: 'flag', itemId: 'c' }, { type: 'seen', itemId: 'a' }, { type: 'seen', itemId: 'a' }]);
-  assert.deepEqual(s, { liked: [], saved: ['a'], less: ['b'], flagged: ['c'], seen: { a: 2 }, sets: 0 });
+  assert.deepEqual(s, { liked: [], saved: ['a'], less: ['b'], flagged: ['c'], done: [], seen: { a: 2 }, sets: 0, days: {} });
 });
 test('at most two things to try, from cards in the set', () => {
   const t = pickTries([{ ...card('a'), tryIt: 'x', stopIf: 'y' }, card('b'), { ...card('c'), tryIt: 'x', stopIf: 'y' }, { ...card('d'), tryIt: 'x', stopIf: 'y' }]);
   assert.deepEqual(t.map(i => i.id), ['a', 'c']);
+});
+test('finished sets are counted per day', () => {
+  const at = new Date(2026, 11, 25, 9).toISOString();
+  assert.deepEqual(summarise([{ type: 'set-done', at }, { type: 'set-done', at }]).days, { '2026-12-25': 2 });
+});
+test('music plays every track before repeating and never twice in a row', () => {
+  const next = createShuffle(['a', 'b', 'c', 'd']); let prev = null;
+  for (let r = 0; r < 30; r++) { const round = [next(), next(), next(), next()]; assert.equal(new Set(round).size, 4); assert.notEqual(round[0], prev); prev = round[3]; }
+  assert.equal(createShuffle([])(), null);
 });
