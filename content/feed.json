@@ -107,7 +107,17 @@
     "name": "British Journal of Sports Medicine, 2025",
     "url": "https://pubmed.ncbi.nlm.nih.gov/40623829/"
    },
-   "art": "spike"
+   "art": "spike",
+   "quiz": {
+    "q": "Which jump was linked to more overuse injuries?",
+    "options": [
+     "One run far longer than your recent longest",
+     "A slightly bigger week",
+     "Running on two days in a row"
+    ],
+    "answer": 0,
+    "why": "The study tied risk to single runs over 10% past the longest of the last 30 days."
+   }
   },
   {
    "id": "card-easy-80",
@@ -124,7 +134,17 @@
     "name": "Seiler, Int. J. Sports Physiology and Performance, 2010",
     "url": "https://pubmed.ncbi.nlm.nih.gov/20861519/"
    },
-   "art": "easy"
+   "art": "easy",
+   "quiz": {
+    "q": "Roughly how much of top endurance athletes' training is easy?",
+    "options": [
+     "About 20%",
+     "About 50%",
+     "About 80%"
+    ],
+    "answer": 2,
+    "why": "About 80% of sessions are easy, and about 20% include hard work."
+   }
   },
   {
    "id": "card-step-rate",
@@ -141,7 +161,17 @@
     "name": "Heiderscheit et al., Med. Sci. Sports Exercise, 2011",
     "url": "https://pubmed.ncbi.nlm.nih.gov/20581720/"
    },
-   "art": "steps"
+   "art": "steps",
+   "quiz": {
+    "q": "Same speed, slightly quicker steps. What happened at the knee?",
+    "options": [
+     "It absorbed more energy",
+     "It absorbed less energy",
+     "Nothing changed"
+    ],
+    "answer": 1,
+    "why": "At 5% more steps, the knee absorbed less energy."
+   }
   },
   {
    "id": "card-heavy-strength",
@@ -156,7 +186,17 @@
     "name": "Llanos-Lagos et al., Sports Medicine, 2024",
     "url": "https://pubmed.ncbi.nlm.nih.gov/38165636/"
    },
-   "art": "lift"
+   "art": "lift",
+   "quiz": {
+    "q": "Which strength work improved running economy in the review?",
+    "options": [
+     "Medium loads only",
+     "Static holds",
+     "Heavy loads and jumps"
+    ],
+    "answer": 2,
+    "why": "Heavy and jump training helped. Medium loads and static holds didn't show the same benefit."
+   }
   },
   {
    "id": "card-strength-injury",
@@ -182,7 +222,17 @@
     "name": "Lauersen et al., British Journal of Sports Medicine, 2014",
     "url": "https://pubmed.ncbi.nlm.nih.gov/24100287/"
    },
-   "art": "kettle"
+   "art": "kettle",
+   "quiz": {
+    "q": "Which one clearly cut sports injuries across the trials?",
+    "options": [
+     "Strength training",
+     "Stretching",
+     "Neither"
+    ],
+    "answer": 0,
+    "why": "Strength training cut injuries to less than a third. Stretching made no clear difference."
+   }
   },
   {
    "id": "card-self-talk",
@@ -210,7 +260,17 @@
     "name": "Blanchfield et al., Med. Sci. Sports Exercise, 2014",
     "url": "https://pubmed.ncbi.nlm.nih.gov/24121242/"
    },
-   "art": "voice"
+   "art": "voice",
+   "quiz": {
+    "q": "After two weeks of motivating self-talk, what changed?",
+    "options": [
+     "Top speed only",
+     "They lasted longer and it felt easier",
+     "Nothing"
+    ],
+    "answer": 1,
+    "why": "They lasted longer in a hard cycling test, and effort felt lower halfway through."
+   }
   },
   {
    "id": "card-sleep",
@@ -238,7 +298,17 @@
     "name": "Mah et al., Sleep, 2011",
     "url": "https://pubmed.ncbi.nlm.nih.gov/21731144/"
    },
-   "art": "sleep"
+   "art": "sleep",
+   "quiz": {
+    "q": "What did players do for 5 to 7 weeks to sprint faster?",
+    "options": [
+     "Aim for 10 hours in bed",
+     "Nap before games only",
+     "Train twice a day"
+    ],
+    "answer": 0,
+    "why": "They aimed for 10 hours in bed and slept nearly two hours more."
+   }
   },
   {
    "id": "card-carbs-hour",
@@ -264,7 +334,17 @@
     "name": "Jeukendrup, Sports Medicine, 2014",
     "url": "https://pubmed.ncbi.nlm.nih.gov/24791914/"
    },
-   "art": "carbs"
+   "art": "carbs",
+   "quiz": {
+    "q": "Training for 2 to 3 hours: how much carbohydrate an hour?",
+    "options": [
+     "Up to 20 g",
+     "Up to 60 g",
+     "Up to 150 g"
+    ],
+    "answer": 1,
+    "why": "One carbohydrate type tops out near 60 g an hour."
+   }
   },
   {
    "id": "card-protein",
@@ -279,7 +359,17 @@
     "name": "International Society of Sports Nutrition, 2017",
     "url": "https://pubmed.ncbi.nlm.nih.gov/28642676/"
    },
-   "art": "protein"
+   "art": "protein",
+   "quiz": {
+    "q": "What daily protein range suits most active people?",
+    "options": [
+     "0.5 to 0.8 g per kg",
+     "1.4 to 2.0 g per kg",
+     "4 to 5 g per kg"
+    ],
+    "answer": 1,
+    "why": "The review says 1.4 to 2.0 g per kg a day is enough for most."
+   }
   },
   {
    "id": "card-reds",
@@ -294,7 +384,17 @@
     "name": "International Olympic Committee consensus, 2023",
     "url": "https://pubmed.ncbi.nlm.nih.gov/37752011/"
    },
-   "art": "empty"
+   "art": "empty",
+   "quiz": {
+    "q": "Who can be affected by eating too little for their training?",
+    "options": [
+     "Only women",
+     "Only beginners",
+     "Men and women"
+    ],
+    "answer": 2,
+    "why": "The Olympic experts say it affects both."
+   }
   },
   {
    "id": "card-head-down",
@@ -311,7 +411,17 @@
     "name": "Cortesi and Gatta, Journal of Human Kinetics, 2015",
     "url": "https://pubmed.ncbi.nlm.nih.gov/26839604/"
    },
-   "art": "swim"
+   "art": "swim",
+   "quiz": {
+    "q": "Best head position for a fast glide off the wall?",
+    "options": [
+     "Looking forward",
+     "Level or down",
+     "Looking at the ceiling"
+    ],
+    "answer": 1,
+    "why": "Level or down cut drag by about 10% with arms stretched ahead."
+   }
   },
   {
    "id": "card-never-twice",
@@ -328,7 +438,17 @@
     "name": "James Clear, Avoid the Second Mistake",
     "url": "https://jamesclear.com/second-mistake"
    },
-   "art": "calendar"
+   "art": "calendar",
+   "quiz": {
+    "q": "What does James Clear say matters most after a missed session?",
+    "options": [
+     "Doing double next time",
+     "Not missing twice",
+     "Starting over on Monday"
+    ],
+    "answer": 1,
+    "why": "One miss is an accident. The next session is what counts."
+   }
   },
   {
    "id": "video-catch",
@@ -497,6 +617,120 @@
     "finish",
     "finish"
    ]
+  }
+ ],
+ "traps": [
+  {
+   "id": "long-1",
+   "text": "One very long run is linked to more injuries than a slightly bigger week.",
+   "true": true,
+   "card": "card-long-run-spike",
+   "why": "The study tied risk to single runs over 10% past the longest of the last 30 days."
+  },
+  {
+   "id": "easy-1",
+   "text": "Top endurance athletes go hard in most sessions.",
+   "true": false,
+   "card": "card-easy-80",
+   "why": "About 80% of sessions are easy, and about 20% include hard work."
+  },
+  {
+   "id": "easy-2",
+   "text": "On an easy run you should be able to speak in full sentences.",
+   "true": true,
+   "card": "card-easy-80",
+   "why": "If you can't, slow down."
+  },
+  {
+   "id": "step-1",
+   "text": "Quicker, shorter steps at the same speed can take load off the knee.",
+   "true": true,
+   "card": "card-step-rate",
+   "why": "At 5% more steps, the knee absorbed less energy."
+  },
+  {
+   "id": "step-2",
+   "text": "The step rate study proved quicker steps prevent injuries.",
+   "true": false,
+   "card": "card-step-rate",
+   "why": "It measured load on the joints, not injuries."
+  },
+  {
+   "id": "lift-1",
+   "text": "Runners should avoid heavy weights because they waste energy.",
+   "true": false,
+   "card": "card-heavy-strength",
+   "why": "Heavy loads made running cost slightly less energy."
+  },
+  {
+   "id": "str-1",
+   "text": "Stretching prevents more sports injuries than strength training.",
+   "true": false,
+   "card": "card-strength-injury",
+   "why": "Strength training cut injuries to less than a third. Stretching made no clear difference."
+  },
+  {
+   "id": "talk-1",
+   "text": "Talking to yourself can help you last longer in a hard effort.",
+   "true": true,
+   "card": "card-self-talk",
+   "why": "They lasted longer in a hard cycling test, and effort felt lower halfway through."
+  },
+  {
+   "id": "talk-2",
+   "text": "Self-talk is a good way to push through pain.",
+   "true": false,
+   "card": "card-self-talk",
+   "why": "Self-talk is for effort. Pain means stop."
+  },
+  {
+   "id": "sleep-1",
+   "text": "Basketball players sprinted faster after weeks of extra sleep.",
+   "true": true,
+   "card": "card-sleep",
+   "why": "They aimed for 10 hours in bed and slept nearly two hours more."
+  },
+  {
+   "id": "carb-1",
+   "text": "One type of carbohydrate alone is enough to reach 90 g an hour.",
+   "true": false,
+   "card": "card-carbs-hour",
+   "why": "One type tops out near 60 g. Higher needs a mix."
+  },
+  {
+   "id": "prot-1",
+   "text": "You need over 3 g of protein per kg every day to build muscle.",
+   "true": false,
+   "card": "card-protein",
+   "why": "1.4 to 2.0 g per kg is enough for most."
+  },
+  {
+   "id": "reds-1",
+   "text": "Eating too little can hurt performance in men too.",
+   "true": true,
+   "card": "card-reds",
+   "why": "The Olympic experts say it affects both."
+  },
+  {
+   "id": "head-1",
+   "text": "Looking forward makes your push-off glide faster.",
+   "true": false,
+   "card": "card-head-down",
+   "why": "Level or down cut drag by about 10% with arms stretched ahead."
+  },
+  {
+   "id": "head-2",
+   "text": "You should practise long breath-holds alone in the pool.",
+   "true": false,
+   "card": "card-head-down",
+   "why": "Never practise breath-holding alone."
+  },
+  {
+   "id": "twice-1",
+   "text": "Missing one session ruins a habit.",
+   "true": false,
+   "card": "card-never-twice",
+   "why": "One miss is an accident. Aim not to miss twice."
   }
  ]
 }

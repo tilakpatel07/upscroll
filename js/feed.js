@@ -1,10 +1,11 @@
 import { el, icon, toast } from './dom.js';
 import { readTimeMs, pickTries } from './session.js';
+import { computeGame, pickQuiz, PAY } from './game.js';
 import { art } from './art.js';
 
 const SLOW = 'Slow to load. Open in YouTube';
 
-export function openFeed({ root, video, scroller, set, topics, store, music, single = false, onAgain, onClose }) {
+export function openFeed({ root, video, scroller, set, library, topics, store, music, single = false, onAgain, onClose }) {
   let active = -1, timer = null, started = 0, left = 0, held = false, closed = false;
   let auto = store.getPref('auto', false), sound = store.getPref('music', true);
   music.setEnabled(sound);
@@ -70,16 +71,49 @@ export function openFeed({ root, video, scroller, set, topics, store, music, sin
     });
     return item.videoId ? [...first, videoSlide({ ...item, source: { name: 'IRONMAN Triathlon', url: item.source.url } })] : first;
   }
+  const before = computeGame(store.events(), library).xp;
+  const quiz = single ? [] : pickQuiz(set, library, store.events());
+  let correct = 0, answered = 0;
+  function quizSlide(item, n) {
+    const { q, options, answer, why } = item.quiz, order = options.map((_, i) => i).sort(() => Math.random() - .5);
+    const note = el('p', { class: 'why', 'aria-live': 'polite' });
+    const buttons = order.map(i => {
+      const b = el('button', { class: 'option' }, el('span', {}, options[i]), el('i', {}));
+      b.addEventListener('click', () => {
+        const ok = i === answer; answered++; if (ok) correct++;
+        store.record('quiz', item.id, { ok });
+        buttons.forEach((x, k) => { x.disabled = true; if (order[k] === answer) { x.classList.add('right'); x.lastChild.append(icon('check')); } else if (x === b) { x.classList.add('wrong'); x.lastChild.append(icon('close')); } });
+        note.textContent = why; if (!ok) toast('This one will come back later.');
+        if (answered === quiz.length && correct === quiz.length && quiz.length >= 2) store.record('perfect');
+        if (auto) setTimeout(() => { if (steps[active]?.item === item) next(); }, 3500);
+      });
+      return b;
+    });
+    return el('section', { class: 'slide card paper quiz' }, el('div', { class: 'panel' }, art(item.art, item.topic), el('span', { class: 'topic' }, `Quiz ${n + 1}/${quiz.length}`)),
+      el('div', { class: 'content' }, el('h2', {}, q), buttons, note));
+  }
+  const FEEL = [['easy', 'Easy'], ['good', 'Good'], ['hard', 'Hard'], ['pain', 'It hurt']];
   function endSlide() {
-    const tries = pickTries(set);
-    return el('section', { class: 'slide card ink end' }, el('div', { class: 'content' },
-      el('div', { class: 'ring' }, icon('check')),
-      el('h2', {}, single ? 'Carry that into today.' : 'Set done.'),
-      tries.length > 0 && el('p', { class: 'endlead' }, 'Now go and feel it for yourself.'),
-      tries.map(t => { const b = el('button', { class: 'try', 'aria-pressed': String(has('done', t.id)) }, el('span', {}, el('b', {}, t.tryIt), el('small', {}, t.stopIf)), el('i', {}, icon('check')));
-        b.addEventListener('click', () => { const on = !has('done', t.id); store.record(on ? 'done' : 'undone', t.id); b.setAttribute('aria-pressed', String(on)); }); return b; }),
-      el('button', { class: 'primary', on: { click: () => close(onClose) } }, 'Done for now'),
-      !single && el('button', { class: 'ghost', on: { click: () => close(onAgain) } }, 'Start another set')));
+    const s = el('section', { class: 'slide card ink end' }), body = el('div', { class: 'content' }); s.append(body);
+    s.fill = () => {
+      const now = computeGame(store.events(), library), won = now.xp - before;
+      const total = el('b', {}, String(won)), refresh = () => { total.textContent = String(computeGame(store.events(), library).xp - before); };
+      const tries = pickTries(set).map(t => {
+        const box = el('div', { class: 'task' }), logged = el('p', { class: 'why' });
+        const row = el('div', { class: 'feels' }, FEEL.map(([k, label]) => { const b = el('button', { class: 'feel' }, label); b.addEventListener('click', () => {
+          store.record('try', t.id, { feel: k }); refresh(); row.remove(); box.classList.add('did');
+          logged.textContent = k === 'pain' ? 'Good call to stop. Full points. Rest it, and see a professional if it stays.' : 'Logged. Your body log just got smarter.'; }); return b; }));
+        row.hidden = true;
+        const did = el('button', { class: 'try' }, el('span', {}, el('b', {}, t.tryIt), el('small', {}, t.stopIf)), el('i', {}, icon('check')));
+        did.addEventListener('click', () => { if (!box.classList.contains('did')) row.hidden = !row.hidden; });
+        box.append(did, row, logged); return box;
+      });
+      body.replaceChildren(...[el('p', { class: 'haul' }, '+', total, el('small', {}, 'points')), el('h2', {}, single ? 'Carry that into today.' : 'Set done.'),
+        quiz.length > 0 && el('p', { class: 'endlead' }, `${correct} of ${quiz.length} right. Doing one of these is worth ${PAY.try} more.`),
+        tries.length > 0 && el('p', { class: 'endlead' }, 'Tap one when you have done it, now or later on the You page.'), ...tries,
+        el('button', { class: 'primary', on: { click: () => close(onClose) } }, 'Done for now'), !single && el('button', { class: 'ghost', on: { click: () => close(onAgain) } }, 'Start another set')].filter(Boolean));
+    };
+    return s;
   }
 
   // Each step is one screen: what it is, and how long auto scroll waits on it.
@@ -90,6 +124,7 @@ export function openFeed({ root, video, scroller, set, topics, store, music, sin
       ? { item, kind: 'video', node } : { item, kind: 'story', node, ms: readTimeMs({ body: item.pages[i] }), repeat: i > 0 }));
     else steps.push({ item, kind: 'card', node: cardSlide(item), ms: readTimeMs(item) });
   }
+  quiz.forEach((item, n) => steps.push({ item, kind: 'quiz', node: quizSlide(item, n), repeat: true }));
   steps.push({ kind: 'end', node: endSlide() });
 
   const autoBtn = el('button', { class: 'pill', 'aria-pressed': String(auto) }, icon('auto'), 'Auto');
@@ -136,9 +171,9 @@ export function openFeed({ root, video, scroller, set, topics, store, music, sin
     count.textContent = s.kind === 'end' ? '' : `${i + 1}/${steps.length - 1}`;
     if (s.kind !== 'end' && !(auto && s.ms)) bar.style.width = '100%';
     if (s.item && !s.repeat) store.record('seen', s.item.id);
-    if (s.kind === 'end' && !single) store.record('set-done');
+    if (s.kind === 'end') { if (!single && !s.counted) { s.counted = true; store.record('set-done'); } s.node.fill(); }
     if (s.kind === 'video') { music.pause(); hint(''); video.show(s.item.videoId, s.node.querySelector('.slot')); }
-    else { video.stop(); music.play(s.kind === 'story' ? 'story' : 'card', s.kind === 'card'); if (auto && s.ms) runTimer(s.ms); }
+    else { video.stop(); music.play(s.kind === 'story' ? 'story' : 'card', s.kind === 'card' || s.kind === 'quiz'); if (auto && s.ms) runTimer(s.ms); }
   }
 
   const nearest = () => { const h = scroller.clientHeight; if (h) activate(Math.max(0, Math.min(steps.length - 1, Math.round(scroller.scrollTop / h)))); };

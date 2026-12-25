@@ -21,3 +21,5 @@ for (const i of items) test(`${i.id} is complete`, () => {
 });
 test('music files exist', () => { for (const t of tracks) assert.ok(existsSync(new URL('../' + t.file, import.meta.url)), t.file); });
 test('enough different music, each credited', () => { assert.ok(tracks.filter(t => t.for === 'card').length >= 6); for (const t of tracks) assert.ok(t.title && t.artist); });
+test('every card has a fair quiz question', () => { for (const i of items.filter(i => i.type === 'card')) { assert.equal(i.quiz.options.length, 3, i.id); assert.ok(i.quiz.options[i.quiz.answer] && i.quiz.why, i.id); } });
+test('true or trap statements are balanced, explained and tied to a checked card', () => { const t = feed.traps; assert.ok(t.length >= 12); assert.equal(new Set(t.map(x => x.id)).size, t.length); const yes = t.filter(x => x.true).length / t.length; assert.ok(yes > .3 && yes < .7); for (const x of t) assert.ok(x.why && items.some(i => i.id === x.card), x.id); });

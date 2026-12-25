@@ -35,8 +35,9 @@ export function createStore(backend) {
       cached = null;
     },
     state: () => (cached ??= summarise(data.events)),
-    async record(type, itemId = null) {
-      const e = { id: newId(), type, itemId, at: new Date().toISOString() };
+    events: () => data.events,
+    async record(type, itemId = null, extra = {}) {
+      const e = { ...extra, id: newId(), type, itemId, at: new Date().toISOString() };
       data.events.push(e); cached = null;
       await save();
       return e;
